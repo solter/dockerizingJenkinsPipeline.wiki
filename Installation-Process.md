@@ -42,7 +42,12 @@ localhost
     6. verify everything works by using `docker run hello-world`
 6. Install Jenkins (within docker)
     1. Install the community docker plugin for ansible
-        * command: `sudo ansible-galaxy collection install community.docker`
+        * command: `ansible-galaxy collection install community.docker`
     2. Download the jenkins-install.yml ansible playbook
         * command: `wget https://raw.githubusercontent.com/solter/dockerizingJenkinsPipeline/main/infrastructure/ansible/jenkins-install.yml`
-    3. Install Jenkins via `sudo ansible-playbook jenkins-install.yml`
+    3. Install Jenkins via `ansible-playbook jenkins-install.yml`
+
+# Notes
+* Step 5.2 enables docker usage without requiring sudo
+** Thus step 5.5 and 5.6 don't require sudo
+** Thus step 6 doesn't require sudo (since all commands can be run as the non-root user)
