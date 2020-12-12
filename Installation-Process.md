@@ -49,5 +49,5 @@ localhost
 
 # Notes
 * Step 5.2 enables docker usage without requiring sudo
-** Thus step 5.5 and 5.6 don't require sudo
-** Thus step 6 doesn't require sudo (since all commands can be run as the non-root user)
+  * Thus step 5.5 and 5.6 don't require sudo
+  * Thus step 6 doesn't require sudo (since all commands can be run as the non-root user)
