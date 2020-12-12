@@ -35,5 +35,9 @@ localhost
 5. Install docker
   1. Download the docker install file
       * command: `wget https://raw.githubusercontent.com/solter/dockerizingJenkinsPipeline/main/infrastructure/ansible/docker-install.yml`
-  2. run the playbook
+  2. Update the "docker_users" list variable in the docker-install.yml file 
+  3. run the playbook
       * command `sudo ansible-playbook docker-install.yml`
+  4. restart the VM
+  5. set up dockerhub credentials using `docker login`
+  6. verify everything works by using `docker run hello-world`
