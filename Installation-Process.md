@@ -27,17 +27,16 @@ localhost
 3. Install the openssh-server package
     * command: `sudo apt install openssh-server`
 4. Create ssh keys for the root user
-  1. switch to the root user via `sudo su`
-  2. create the .ssh directory via `mkdir -p ~/.ssh`
-  3. cd into the ssh directory via `cd ~/.ssh`
-  4. generate ssh keys via `ssh-keygen -t rsa -b 4096`
-  5. enable ssh into the localhost via `cat id_rsa.pub >> authorized_keys`
+    1. switch to the root user via `sudo su`
+    2. create the .ssh directory via `mkdir -p ~/.ssh`
+    3. cd into the ssh directory via `cd ~/.ssh`
+    4. generate ssh keys via `ssh-keygen -t rsa -b 4096`
+    5. enable ssh into the localhost via `cat id_rsa.pub >> authorized_keys`
 5. Install docker
-  1. Download the docker install file
-      * command: `wget https://raw.githubusercontent.com/solter/dockerizingJenkinsPipeline/main/infrastructure/ansible/docker-install.yml`
-  2. Update the "docker_users" list variable in the docker-install.yml file 
-  3. run the playbook
-      * command `sudo ansible-playbook docker-install.yml`
-  4. restart the VM
+    1. Download the docker install file
+        * command: `wget https://raw.githubusercontent.com/solter/dockerizingJenkinsPipeline/main/infrastructure/ansible/docker-install.yml`
+    2. Update the "docker_users" list variable in the docker-install.yml file 
+    3. run the playbook via `sudo ansible-playbook docker-install.yml`
+    4. restart the VM
   5. set up dockerhub credentials using `docker login`
   6. verify everything works by using `docker run hello-world`
