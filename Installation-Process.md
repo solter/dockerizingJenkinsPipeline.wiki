@@ -38,5 +38,5 @@ localhost
     2. Update the "docker_users" list variable in the docker-install.yml file 
     3. run the playbook via `sudo ansible-playbook docker-install.yml`
     4. restart the VM
-  5. set up dockerhub credentials using `docker login`
-  6. verify everything works by using `docker run hello-world`
+    5. set up dockerhub credentials using `docker login`
+    6. verify everything works by using `docker run hello-world`
