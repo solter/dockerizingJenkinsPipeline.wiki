@@ -24,12 +24,16 @@ These steps are optional, and merely exist to support copy/paste from the vm
 [local]
 localhost
 ```
-3. Create ssh keys for the root user
+3. Install the openssh-server package
+    * command: `sudo apt install openssh-server`
+4. Create ssh keys for the root user
   1. switch to the root user via `sudo su`
   2. create the .ssh directory via `mkdir -p ~/.ssh`
   3. cd into the ssh directory via `cd ~/.ssh`
   4. generate ssh keys via `ssh-keygen -t rsa -b 4096`
   5. enable ssh into the localhost via `cat id_rsa.pub >> authorized_keys`
-4. Install docker
+5. Install docker
   1. Download the docker install file
-    * command: `wget https://raw.githubusercontent.com/solter/dockerizingJenkinsPipeline/main/infrastructure/ansible/docker-install.yml`
+      * command: `wget https://raw.githubusercontent.com/solter/dockerizingJenkinsPipeline/main/infrastructure/ansible/docker-install.yml`
+  2. run the playbook
+      * command `sudo ansible-playbook docker-install.yml`
