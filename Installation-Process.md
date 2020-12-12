@@ -5,12 +5,31 @@ While the installation is expected to work for a broad set of debian-based distr
   * in principle, it should work for any Ubuntu 20.04.01 installation (but has only been verified against a newly installed system)
 * sudo access to the installed system
 
+# System setup
+These steps are optional, and merely exist to support copy/paste from the vm
+1. Install gcc, make, perl, vim and exuberant-ctags
+    * command: `sudo apt install gcc make perl vim exuberant-ctags`
+2. From the Oracle VM Virtualbox interface, select the Devices->Insert Guest Additions CD image...
+    1. select "Run" when prompted
+    2. enter your password
+    3. restart the VM
+3. Update your .vimrc and .bashrc files
+    * I used the dotfile configuration found at [solter/dotfiles](https://github.com/solter/dotfiles)
+
 # Install steps
 1. Install ansible from the command line 
     * command: `sudo apt install ansible`
-2. Download the latest release of the ansible scripts for this project
-    * command: `wget TODO`
-3. Untar the ansible scripts
-    * command: `tar xf TODO`
-4. Use ansible to perform the installation
-    * command: `TODO`
+2. Update the /etc/ansible/hosts file to include
+```hosts
+[local]
+localhost
+```
+3. Create ssh keys for the root user
+  1. switch to the root user via `sudo su`
+  2. create the .ssh directory via `mkdir -p ~/.ssh`
+  3. cd into the ssh directory via `cd ~/.ssh`
+  4. generate ssh keys via `ssh-keygen -t rsa -b 4096`
+  5. enable ssh into the localhost via `cat id_rsa.pub >> authorized_keys`
+4. Install docker
+  1. Download the docker install file
+    * command: `wget https://raw.githubusercontent.com/solter/dockerizingJenkinsPipeline/main/infrastructure/ansible/docker-install.yml`
