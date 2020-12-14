@@ -56,6 +56,19 @@ localhost
     5. Connect docker to dockerhub
         * command: `sudo docker login`
     7. Install Jenkins via `sudo ansible-playbook jenkins-install.yml`
+7. Set up Jenkins for the repo
+    1. Grab the installation key
+        * command: `docker exec jenkins-solter sh -c "cat var/jenkins_home/secrets/initialAdminPassword"`
+    2. Launch Jenkins in a browser
+        * url: localhost:8080
+    3. Enter the key from step 1
+    4. Click "Install suggested plugins"
+    5. Create the admin user
+    6. Use the default url
+    7. Click "Open Blue Ocean"
+    8. Select "Create a new Pipeline"
+    9. Use the GitHub option, following prompts to create a new token
+    10. Select the "dockerizingJenkinsPipeline" repo
 
 # Notes
 * Step 5.2 enables docker usage without requiring sudo
