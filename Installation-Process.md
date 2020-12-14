@@ -28,18 +28,13 @@ These steps are optional, and merely exist to support copy/paste from the vm
     * Note: this is necessary because ansible >=2.9.10 is not currently available for ubuntu 20.04
         * (see https://github.com/ansible/ansible/issues/69203)
         * ansible version >=2.9.10 must be used for the community docker plugin (see https://github.com/ansible-collections/community.docker#tested-with-ansible)
-3. Update the /etc/ansible/hosts file to include
-```hosts
-[local]
-localhost
-```
-4. Install docker
+3. Install docker
     1. Download the docker install file
         * command: `wget https://raw.githubusercontent.com/solter/dockerizingJenkinsPipeline/main/infrastructure/ansible/docker-install.yml`
     2. Update the "docker_users" list variable in the docker-install.yml file 
     3. run the playbook via `sudo ansible-playbook docker-install.yml`
     4. restart the VM
-5. Install Jenkins (within docker)
+4. Install Jenkins (within docker)
     1. Install the community docker plugin for ansible
         * command: `sudo ansible-galaxy collection install community.docker`
     2. Install the needed python dependencies
@@ -50,7 +45,7 @@ localhost
     5. Connect docker to dockerhub
         * command: `sudo docker login`
     7. Install Jenkins via `sudo ansible-playbook jenkins-install.yml`
-6. Set up Jenkins for the repo
+5. Set up Jenkins for the repo
     1. Grab the installation key
         * command: `docker exec jenkins-solter sh -c "cat var/jenkins_home/secrets/initialAdminPassword"`
     2. Launch Jenkins in a browser
