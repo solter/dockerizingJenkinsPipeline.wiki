@@ -48,9 +48,8 @@ localhost
             * `sudo python3 -m pip install docker`
     3. Download the jenkins-install.yml ansible playbook
         * command: `wget https://raw.githubusercontent.com/solter/dockerizingJenkinsPipeline/main/infrastructure/ansible/jenkins-install.yml`
-    4. Login to dockerhub
-        * command: `sudo docker login`
-    4. Install Jenkins via `sudo ansible-playbook jenkins-install.yml`
+    4. Add your dockerhub credentials to the "log in to docker hub" task
+    5. Install Jenkins via `sudo ansible-playbook jenkins-install.yml`
 
 # Notes
 * Step 5.2 enables docker usage without requiring sudo
