@@ -33,19 +33,13 @@ These steps are optional, and merely exist to support copy/paste from the vm
 [local]
 localhost
 ```
-4. Create ssh keys for the root user
-    1. switch to the root user via `sudo su`
-    2. create the .ssh directory via `mkdir -p ~/.ssh`
-    3. cd into the ssh directory via `cd ~/.ssh`
-    4. generate ssh keys via `ssh-keygen -t rsa -b 4096`
-    5. enable ssh into the localhost via `cat id_rsa.pub >> authorized_keys`
-5. Install docker
+4. Install docker
     1. Download the docker install file
         * command: `wget https://raw.githubusercontent.com/solter/dockerizingJenkinsPipeline/main/infrastructure/ansible/docker-install.yml`
     2. Update the "docker_users" list variable in the docker-install.yml file 
     3. run the playbook via `sudo ansible-playbook docker-install.yml`
     4. restart the VM
-6. Install Jenkins (within docker)
+5. Install Jenkins (within docker)
     1. Install the community docker plugin for ansible
         * command: `sudo ansible-galaxy collection install community.docker`
     2. Install the needed python dependencies
@@ -56,7 +50,7 @@ localhost
     5. Connect docker to dockerhub
         * command: `sudo docker login`
     7. Install Jenkins via `sudo ansible-playbook jenkins-install.yml`
-7. Set up Jenkins for the repo
+6. Set up Jenkins for the repo
     1. Grab the installation key
         * command: `docker exec jenkins-solter sh -c "cat var/jenkins_home/secrets/initialAdminPassword"`
     2. Launch Jenkins in a browser
