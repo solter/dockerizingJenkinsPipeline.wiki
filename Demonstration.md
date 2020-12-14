@@ -6,4 +6,7 @@
   * This image is updated and pushed to dockerhub as part of the package phase of the Jenkins job
     * See the package step in the [Jenkinsfile](https://github.com/solter/dockerizingJenkinsPipeline/blob/main/Jenkinsfile), and the [install.yml](https://github.com/solter/dockerizingJenkinsPipeline/blob/main/application/install.yml) ansible script that actually builds, uploads and installs the image
 
+# Commit tracking
+The complete history of this repository can be seen at https://github.com/solter/dockerizingJenkinsPipeline/commits/
+
 
