@@ -17,15 +17,18 @@ These steps are optional, and merely exist to support copy/paste from the vm
     * I used the dotfile configuration found at [solter/dotfiles](https://github.com/solter/dotfiles)
 
 # Install steps
-1. Install ansible from the command line 
-    * command: `sudo apt install ansible`
-2. Update the /etc/ansible/hosts file to include
+1. Install python3, pip and the openssh server
+    * command: `sudo apt install python3 python3-pip openssh-server`
+2. Install ansible as a python module
+    * command: `sudo python3 -m pip install ansible`
+    * Note: this is necessary because ansible >=2.9.10 is not currently available for ubuntu 20.04
+        * (see https://github.com/ansible/ansible/issues/69203)
+        * ansible version >=2.9.10 must be used for the community docker plugin (see https://github.com/ansible-collections/community.docker#tested-with-ansible)
+3. Update the /etc/ansible/hosts file to include
 ```hosts
 [local]
 localhost
 ```
-3. Install the openssh-server package
-    * command: `sudo apt install openssh-server`
 4. Create ssh keys for the root user
     1. switch to the root user via `sudo su`
     2. create the .ssh directory via `mkdir -p ~/.ssh`
@@ -43,9 +46,7 @@ localhost
     1. Install the community docker plugin for ansible
         * command: `sudo ansible-galaxy collection install community.docker`
     2. Install the needed python dependencies
-        * commands: 
-            * `sudo apt install python3-pip`
-            * `sudo python3 -m pip install docker`
+        * command: `sudo python3 -m pip install docker`
     3. Download the jenkins-install.yml ansible playbook
         * command: `wget https://raw.githubusercontent.com/solter/dockerizingJenkinsPipeline/main/infrastructure/ansible/jenkins-install.yml`
     4. Add your dockerhub credentials to the "log in to docker hub" task
