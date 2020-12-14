@@ -9,4 +9,8 @@
 # Commit tracking
 The complete history of this repository can be seen at https://github.com/solter/dockerizingJenkinsPipeline/commits/
 
+# Build pipeline demo
+The build pipeline is defined in the [Jenkinsfile](https://github.com/solter/dockerizingJenkinsPipeline/blob/main/Jenkinsfile). Here is a screenshot of the build pipeline after it has succeeded:
+TODO
+
 
