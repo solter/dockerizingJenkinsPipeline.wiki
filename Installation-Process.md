@@ -7,8 +7,8 @@ While the installation is expected to work for a broad set of debian-based distr
 
 # System setup
 These steps are optional, and merely exist to support copy/paste from the vm
-1. Install gcc, make, perl, vim and exuberant-ctags
-    * command: `sudo apt install gcc make perl vim exuberant-ctags`
+1. Install git, gcc, make, perl, vim and exuberant-ctags
+    * command: `sudo apt install git, gcc make perl vim exuberant-ctags`
 2. From the Oracle VM Virtualbox interface, select the Devices->Insert Guest Additions CD image...
     1. select "Run" when prompted
     2. enter your password
