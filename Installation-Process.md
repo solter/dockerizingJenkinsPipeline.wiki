@@ -7,13 +7,17 @@ While the installation is expected to work for a broad set of debian-based distr
 
 # System setup
 These steps are optional, and merely exist to support copy/paste from the vm
-1. Install git, gcc, make, perl, vim and exuberant-ctags
+1. update and install all packages
+    * commands: 
+        * `sudo apt update`
+        * `sudo apt upgrade`
+2. Install git, gcc, make, perl, vim and exuberant-ctags
     * command: `sudo apt install git, gcc make perl vim exuberant-ctags`
-2. From the Oracle VM Virtualbox interface, select the Devices->Insert Guest Additions CD image...
+3. From the Oracle VM Virtualbox interface, select the Devices->Insert Guest Additions CD image...
     1. select "Run" when prompted
     2. enter your password
     3. restart the VM
-3. Update your .vimrc and .bashrc files
+4. Update your .vimrc and .bashrc files
     * I used the dotfile configuration found at [solter/dotfiles](https://github.com/solter/dotfiles)
 
 # Install steps
