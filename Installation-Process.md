@@ -12,7 +12,7 @@ These steps are optional, and merely exist to support copy/paste from the vm
         * `sudo apt update`
         * `sudo apt upgrade`
 2. Install git, gcc, make, perl, vim and exuberant-ctags
-    * command: `sudo apt install git, gcc make perl vim exuberant-ctags`
+    * command: `sudo apt install git gcc make perl vim exuberant-ctags`
 3. From the Oracle VM Virtualbox interface, select the Devices->Insert Guest Additions CD image...
     1. select "Run" when prompted
     2. enter your password
