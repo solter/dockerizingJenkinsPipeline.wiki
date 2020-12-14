@@ -45,7 +45,6 @@ localhost
     2. Update the "docker_users" list variable in the docker-install.yml file 
     3. run the playbook via `sudo ansible-playbook docker-install.yml`
     4. restart the VM
-    5. make sure dockerhub credentials are set up by running `docker login`
 6. Install Jenkins (within docker)
     1. Install the community docker plugin for ansible
         * command: `sudo ansible-galaxy collection install community.docker`
