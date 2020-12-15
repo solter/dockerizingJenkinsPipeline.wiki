@@ -58,8 +58,13 @@ These steps are optional, and merely exist to support copy/paste from the vm
     8. Select "Create a new Pipeline"
     9. Use the GitHub option, following prompts to create a new token
     10. Select the "dockerizingJenkinsPipeline" repo
+6. Fix shared directory permissions for Jenkins with the following commands
+```
+$ docker exec jenkins-solter sh -c "mkdir /var/jenkins_home/.m2"
+$ docker exec jenkins-solter sh -c "chmod a+w /var/jenkins_home/.m2"
+$ docker exec jenkins-solter sh -c "ls -al  /var/jenkins_home/.m2"
+```
 
 # Notes
-* Step 5.2 enables docker usage without requiring sudo
-  * Thus step 5.5 and 5.6 don't require sudo
-  * Thus step 6 doesn't require sudo (since all commands can be run as the non-root user)
+* Step 3.2 enables docker usage without requiring sudo
+* Step 6 could probably be automated away, but it works for now
