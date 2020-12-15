@@ -1,9 +1,6 @@
 # Requirements
-The following list provides the requirements that were targeted for the assignment.
-* #1 Req: Generate and document installation steps
-* #2 Req: Github version tracking
-* #3 Req: application available in dockerhub
-* #4 Req: Jenkins build status tracking
+The specific requirements as laid out in the assignment were tracked as issues.
+For a quick overview of the requirements and how they were each addressed see the [issues with requirements label](https://github.com/solter/dockerizingJenkinsPipeline/issues?q=label%3Arequirement+) (each requirement was opened with the line from the assignment, and a comment has been added that states where to find the demo material proving it was met).
 
 # Approach
 * Created ansible scripts and installation instructions for setting up the devops tools on a fresh VM
