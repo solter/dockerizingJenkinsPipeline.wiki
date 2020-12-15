@@ -64,6 +64,11 @@ $ docker exec jenkins-solter sh -c "mkdir /var/jenkins_home/.m2"
 $ docker exec jenkins-solter sh -c "chmod a+w /var/jenkins_home/.m2"
 $ docker exec jenkins-solter sh -c "ls -al  /var/jenkins_home/.m2"
 ```
+7. Add dockerhub credentials to Jenkins
+    1. Generate a dockerhub access token (user->account setting->security)
+    2. Open Jenkins->Manage Jenkins->Manage Credentials
+    3. Select the Jenkins (global)->Global credentials (unrestricted) store
+    4. Add credentials (using dockerhub username, token from step 1, and leaving id blank)
 
 # Notes
 * Step 3.2 enables docker usage without requiring sudo
